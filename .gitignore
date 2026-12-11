@@ -5,3 +5,5 @@ btc_backtest_results.json
 btc_backtest_provenance.json
 .DS_Store
 .cron_python
+tools/xau_btc_cross_market/data/
+tools/xau_btc_cross_market/out/
