@@ -7,7 +7,8 @@ import numpy as np
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 TAGS = ["gold_h1_w300", "gold_h1_w300_completed_fixed-tp2", "gold_h1_w300_legacy_momentum-hold",
-        "gold_h1_w300_legacy_fixed-tp2", "btc_h1_w300", "btc_h1_w300_legacy_fixed-tp2"]
+        "gold_h1_w300_legacy_fixed-tp2", "btc_h1_w300", "btc_h1_w300_legacy_momentum-hold",
+        "btc_h1_w300_legacy_fixed-tp2"]
 
 
 def s(v):

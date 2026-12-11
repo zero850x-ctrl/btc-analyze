@@ -9,9 +9,9 @@ with zero slippage, then applies each market's real cost per trade in R:
       gold: per_side_cost = $0.15 (XAU backtest SLIPPAGE_TICKS)
       BTC : per_side_cost = 0.1% * entry (Binance spot taker, mainnet)
 
-Requires a clone of [xauusd-analyze-v3](https://github.com/zero850x-ctrl/xauusd-analyze-v3)
-on disk. Set env `XAUUSD_ANALYZE_V3` or place it next to this repo as
-`../xauusd-analyze-v3`.
+Requires a checkout of xauusd-analyze-v3 (needs its analyze_v3.py + backtest.py).
+Looked up in order: env `XAUUSD_ANALYZE_V3`, sibling `../xauusd-analyze-v3`,
+`~/.hermes/skills/trading/xauusd-technical-analysis` (XAU cron workdir).
 
 Usage:
   python tools/xau_btc_cross_market/cross_market_bt.py fetch
@@ -41,20 +41,18 @@ BTC_SIDE_FEE = 0.001
 
 def _xau_repo():
     env = os.environ.get("XAUUSD_ANALYZE_V3")
-    if env and os.path.isfile(os.path.join(env, "backtest.py")):
-        return env
+    if env:
+        if os.path.isfile(os.path.join(env, "backtest.py")):
+            return env
+        sys.exit(f"XAUUSD_ANALYZE_V3={env} has no backtest.py")
     btc_root = os.path.dirname(os.path.dirname(HERE))
     for cand in (
         os.path.join(os.path.dirname(btc_root), "xauusd-analyze-v3"),
-        os.path.join(os.path.dirname(btc_root), "_xau_compare"),
-        os.path.expanduser(r"~/btc/_xau_compare"),
+        os.path.expanduser("~/.hermes/skills/trading/xauusd-technical-analysis"),
     ):
         if os.path.isfile(os.path.join(cand, "backtest.py")):
             return cand
-    sys.exit(
-        "Need xauusd-analyze-v3 clone with backtest.py — set XAUUSD_ANALYZE_V3 "
-        "or clone next to btc-analyze as ../xauusd-analyze-v3"
-    )
+    sys.exit("Need a xauusd-analyze-v3 checkout with backtest.py — set XAUUSD_ANALYZE_V3")
 
 
 XAU_REPO = _xau_repo()
